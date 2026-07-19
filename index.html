@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MAASH Studio</title>
+</head>
+
+<body>
+
+<h1>MAASH Studio</h1>
+
+<input id="occasion" placeholder="Enter occasion (casual, party, wedding)">
+<br><br>
+
+<button onclick="generateDesign()">Generate</button>
+
+<p id="result"></p>
+
+<img id="designImage" style="display:none;" width="300">
+
+<script>
+function generateDesign() {
+
+  let occasion = document.getElementById("occasion").value.toLowerCase();
+  let image = document.getElementById("designImage");
+
+  document.getElementById("result").innerText =
+    "✨ Design for: " + occasion;
+
+  if (occasion === "casual") {
+    image.src = "casual.jpg";
+  } 
+  else if (occasion === "wedding") {
+    image.src = "wedding.jpg";
+  } 
+  else if (occasion === "party") {
+    image.src = "party.jpg";
+  } 
+  else {
+    image.src = "casual.jpg";
+  }
+
+  image.style.display = "block";
+}
+</script>
+
+</body>
+</html>
